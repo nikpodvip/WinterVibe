@@ -1,0 +1,824 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{8a3b4c2d-7f19-4e5b-9c12-6d4e8f2a1b3c}</ProjectGuid>
+    <RootNamespace>wintervibe</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <IgnoreWarnCompileDuplicatedFilename>true</IgnoreWarnCompileDuplicatedFilename>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(ProjectDir)bin\Debug\</OutDir>
+    <IntDir>$(ProjectDir)obj\Debug\</IntDir>
+    <TargetName>winter_vibe</TargetName>
+    <TargetExt>.asi</TargetExt>
+    <ExternalIncludePath>$(IncludePath);$(ProjectDir)deps\plugin-sdk\shared\dxsdk;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(ProjectDir)bin\Release\</OutDir>
+    <IntDir>$(ProjectDir)obj\Release\</IntDir>
+    <TargetName>winter_vibe</TargetName>
+    <TargetExt>.asi</TargetExt>
+    <LinkIncremental>false</LinkIncremental>
+    <ExternalIncludePath>$(IncludePath);$(ProjectDir)deps\plugin-sdk\shared\dxsdk;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;DEBUG;WIN32;_WINDOWS;_USRDLL;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;_DX9_SDK_INSTALLED;GTASA;GTAGAME_NAME="San Andreas";GTAGAME_ABBR="SA";GTAGAME_ABBRLOW="sa";GTAGAME_PROTAGONISTNAME="CJ";GTAGAME_CITYNAME="San Andreas";PLUGIN_SGV_10US;RW;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)deps\plugin-sdk\plugin_sa;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa\enums;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa\rw;$(ProjectDir)deps\plugin-sdk\safetyhook;$(ProjectDir)deps\plugin-sdk\shared;$(ProjectDir)deps\plugin-sdk\shared\game;$(ProjectDir)deps\SAMP-API\include;$(ProjectDir)deps\minhook\include;$(ProjectDir)deps\imgui;$(ProjectDir)deps\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)deps\plugin-sdk\lib;$(ProjectDir)deps\plugin-sdk\shared\dxsdk;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Plugin_d.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;WIN32;_WINDOWS;_USRDLL;_CRT_NON_CONFORMING_SWPRINTFS;_CRT_SECURE_NO_WARNINGS;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;_DX9_SDK_INSTALLED;GTASA;GTAGAME_NAME="San Andreas";GTAGAME_ABBR="SA";GTAGAME_ABBRLOW="sa";GTAGAME_PROTAGONISTNAME="CJ";GTAGAME_CITYNAME="San Andreas";PLUGIN_SGV_10US;RW;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)deps\plugin-sdk\plugin_sa;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa\enums;$(ProjectDir)deps\plugin-sdk\plugin_sa\game_sa\rw;$(ProjectDir)deps\plugin-sdk\safetyhook;$(ProjectDir)deps\plugin-sdk\shared;$(ProjectDir)deps\plugin-sdk\shared\game;$(ProjectDir)deps\SAMP-API\include;$(ProjectDir)deps\minhook\include;$(ProjectDir)deps\imgui;$(ProjectDir)deps\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>false</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>$(ProjectDir)deps\plugin-sdk\lib;$(ProjectDir)deps\plugin-sdk\shared\dxsdk;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>Plugin.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\Atmosphere.cpp" />
+    <ClCompile Include="src\Config.cpp" />
+    <ClCompile Include="src\Main.cpp" />
+    <ClCompile Include="src\Menu.cpp" />
+    <ClCompile Include="src\Snow.cpp" />
+    <ClCompile Include="deps\imgui\backends\imgui_impl_dx9.cpp" />
+    <ClCompile Include="deps\imgui\backends\imgui_impl_win32.cpp" />
+    <ClCompile Include="deps\imgui\imgui.cpp" />
+    <ClCompile Include="deps\imgui\imgui_draw.cpp" />
+    <ClCompile Include="deps\imgui\imgui_tables.cpp" />
+    <ClCompile Include="deps\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="deps\minhook\src\buffer.c" />
+    <ClCompile Include="deps\minhook\src\hde\hde32.c" />
+    <ClCompile Include="deps\minhook\src\hook.c" />
+    <ClCompile Include="deps\minhook\src\trampoline.c" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R1\CChat.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R1\CGame.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R1\CInput.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R3-1\CChat.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R3-1\CGame.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R3-1\CInput.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R5-1\CChat.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R5-1\CGame.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\0.3.7-R5-1\CInput.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\CPoint.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\CRect.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\CVector.cpp" />
+    <ClCompile Include="deps\SAMP-API\src\sampapi\sampapi.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="deps\imgui\backends\imgui_impl_dx9.h" />
+    <ClInclude Include="deps\imgui\backends\imgui_impl_win32.h" />
+    <ClInclude Include="deps\imgui\imconfig.h" />
+    <ClInclude Include="deps\imgui\imgui.h" />
+    <ClInclude Include="deps\imgui\imgui_internal.h" />
+    <ClInclude Include="deps\imgui\imstb_rectpack.h" />
+    <ClInclude Include="deps\imgui\imstb_textedit.h" />
+    <ClInclude Include="deps\imgui\imstb_truetype.h" />
+    <ClInclude Include="deps\minhook\include\MinHook.h" />
+    <ClInclude Include="deps\minhook\src\buffer.h" />
+    <ClInclude Include="deps\minhook\src\hde\hde32.h" />
+    <ClInclude Include="deps\minhook\src\hde\pstdint.h" />
+    <ClInclude Include="deps\minhook\src\hde\table32.h" />
+    <ClInclude Include="deps\minhook\src\trampoline.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\AimStuff.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CAudio.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CCamera.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CChat.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CEntity.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CFonts.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CGame.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CInput.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CObject.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\Commands.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CPed.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R1\CVehicle.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\AimStuff.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CAudio.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CCamera.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CChat.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CEntity.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CFont.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CFonts.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CGame.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CInput.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CObject.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\Commands.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\ControllerState.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CPed.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R3-1\CVehicle.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\AimStuff.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CAudio.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CCamera.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CChat.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CEntity.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CFont.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CFonts.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CGame.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CInput.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CObject.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\Commands.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\ControllerState.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CPed.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\0.3.7-R5-1\CVehicle.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CChat.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CGame.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CInput.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CMatrix.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CPoint.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CRect.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\CVector.h" />
+    <ClInclude Include="deps\SAMP-API\include\sampapi\sampapi.h" />
+    <ClInclude Include="deps\plugin-sdk\hooking\Hooking.Patterns.h" />
+    <ClInclude Include="deps\plugin-sdk\injector\assembly.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\calling.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\gvm\gvm.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\gvm\translator.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\hooking.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\injector.hpp" />
+    <ClInclude Include="deps\plugin-sdk\injector\utility.hpp" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\AnimAssociationData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\AnimBlendFrameData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\BreakManager_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\C_PcSave.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\C2dEffect.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\C3dMarker.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\C3dMarkers.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEAudioChannel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEAudioHardware.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAECollisionAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAECutsceneTrackManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEDoorAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEExplosionAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEFireAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEFrontendAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEMP3BankLoader.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEPedAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEPedlessSpeechAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEPedSpeechAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEPoliceScannerAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAERadioTrackManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEScriptAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAESound.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEStreamingChannel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEStreamThread.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAETwinLoopSoundEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEVehicleAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEWeaponAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAEWeatherAudioEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimatedBuilding.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimationStyleDescriptor.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendAssocGroup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendAssociation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendClumpData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendHierarchy.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendSequence.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlendStaticAssociation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimBlock.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAnimManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAtomicModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAttractorScanner.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAudioEngine.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAudioLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAutomobile.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CAutoPilot.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBaseModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBike.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBirds.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBmx.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBoat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBouncingPanel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBoundingBox.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBox.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBrightLights.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBuilding.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBulletInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBulletTrace.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CBulletTraces.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCam.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCamera.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCamPathSplines.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarAI.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarCtrl.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarEnterExit.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarGenerator.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarPathLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCarPathLinkAddress.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCheat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCheckpoint.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCheckpoints.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCivilianPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CClock.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CClothes.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CClothesBuilder.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CClouds.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CClumpModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColAccel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColBox.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColDisk.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColLine.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCollision.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCollisionData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCollisionEventScanner.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColModel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColourSet.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColPoint.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColSphere.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColStore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColTriangle.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CColTrianglePlane.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CControllerConfigManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCopPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCoronas.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCover.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCoverPoint.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCredits.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCreepingFire.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCrimeBeingQd.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCullZones.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCustomCarEnvMapPipeline.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCustomCarPlateMgr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCutsceneMgr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CCutsceneObject.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDamageAtomicModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDamageManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDarkel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDate.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDecision.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDecisionMaker.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDecisionMakerTypes.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDecisionSimple.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDirectory.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDoor.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDraw.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDummy.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDummyObject.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CDummyPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEmergencyPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEntityScanner.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEntryExit.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEntryExitManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEventGroup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEventHandler.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CEventScanner.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CExplosion.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFileCarGenerator.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFileLoader.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFileMgr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFileObjectInstance.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFire.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFireManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFont.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CForbiddenArea.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CFormation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGame.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGameLogic.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGamma.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGangInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGangs.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGangWars.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGangWarsSaveStructure.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGarages.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGeneral.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGenericGameStorage.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CGridRef.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\cHandlingDataMgr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CHandObject.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CHeli.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CHud.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CHudColours.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CIniFile.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CIplStore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CKeyGen.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLines.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLinkList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLoadedCarGroup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLoadingScreen.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLocalisation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLodAtomicModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CLodTimeModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMatrix.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMatrixLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMentalState.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMenuManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMenuSystem.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMessages.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMirrors.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMissionCleanup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CModelInfoAccelerator.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMonsterTruck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CMotionBlurStreaks.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CNodeAddress.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CObject.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CObjectData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CObjectInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\COctTree.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\COctTreeBase.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\common.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\COnscreenCounterEntry.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\COnscreenTimer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\COnscreenTimerEntry.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPad.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPathFind.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPathIntersectionInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPathNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedAcquaintance.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedClothesDesc.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedDamageResponse.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedDamageResponseCalculator.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedGroup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedGroupIntelligence.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedGroupMembership.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedGroupPlacer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedGroups.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedIK.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedIntelligence.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedPlacement.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedStuckChecker.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedTaskPair.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPedType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPhysical.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPickup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPickups.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlaceable.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlane.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlaneTrail.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlaneTrails.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlantMgr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlayerData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlayerInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPlayerPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPointLights.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPointList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPolyBunch.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPool.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPools.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPopCycle.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPopulation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPostEffects.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CProjectile.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CProjectileInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrListDoubleLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrListSingleLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrNodeDoubleLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CPtrNodeSingleLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CQuadBike.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CQuadTreeNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CQuaternion.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CQueuedMode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRadar.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRealTimeShadow.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRect.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CReference.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CReferences.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRegisteredCorona.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRegisteredMotionBlurStreak.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRenderer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRepeatSector.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CReplay.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRestart.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRideAnimData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRoadBlocks.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRope.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRopes.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CRunningScript.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CScene.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CScriptResourceManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CScriptsForBrains.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSector.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSetPiece.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSetPieces.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CShadowCamera.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CShadows.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CShinyTexts.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CShopping.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CShotInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSimpleTransform.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSpecialFX.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSpecialPlateHandler.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSphere.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSprite.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CSprite2d.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStats.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStoredCollPoly.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStreamedScripts.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStreaming.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStreamingInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStuckCarCheck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CStuntJumpManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTagManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTask.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplex.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexClimb.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexCopInCar.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexDie.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexDriveFireTruck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexEnterBoatAsDriver.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexEnterCar.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexEnterCarAsDriver.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexEnterCarAsPassenger.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexFacial.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexJump.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexKillPedFromBoat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexKillPedOnFoot.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexLeaveCar.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexMedicTreatInjuredPed.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexPlayHandSignalAnim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexProstituteSolicit.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexSeekEntityMove.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexSequence.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexStuckInAir.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexSunbathe.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexUseMobilePhone.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexWander.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskComplexWanderStandard.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimple.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleAnim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleCarSetPedInAsDriver.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleCarSetPedInAsPassenger.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleCarSetPedOut.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleChoking.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleClimb.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleDuck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleDuckToggle.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleFacial.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleFight.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleGangDriveBy.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleHoldEntity.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleIKChain.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleIKLookAt.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleIKManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleInAir.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleJetpack.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleJump.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimplePlayerOnFoot.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleRunAnim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleRunNamedAnim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleStandStill.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleStealthKill.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleSwim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleThrowProjectile.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleTriggerLookAt.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskSimpleUseGun.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskTimer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTaskUtilityLineUpPedWithCar.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CText.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTheCarGenerators.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTheScripts.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTheZones.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTimeCycle.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTimeCycleBox.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTimeModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTimer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTrailer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTrain.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTrainNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\cTransmission.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CTxdStore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CUpsideDownCarCheck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CUserDisplay.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CVehicle.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CVehicleModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CVisibilityPlugins.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWanted.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWaterLevel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWeapon.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWeaponEffects.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWeaponInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWeaponModelInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWeather.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CWorld.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CZone.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\CZoneInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\D3DIndexDataBuffer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\D3DResourceSystem.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\D3DTextureBuffer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eAbortPriority.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eAnimations.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eAnimBlendCallbackType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eAudioEvents.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eCamMode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eCarMission.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eClothesModelPart.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eClothesTexturePart.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eCopType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eCrimeType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eDecisionMakerEvents.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eEmergencyPedVoices.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eEntityStatus.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eEntityType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eEventType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eGangID.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eModelID.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eModelInfoType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eMoveState.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePadButtons.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedAnims.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedBones.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedModel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedPieceTypes.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedState.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\ePedType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eRadioID.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eScriptCommands.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eSkidmarkType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eSoundID.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eSprintType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eStatModAbilities.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eStats.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eStatsReactions.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eSurfaceType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eTaskType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eVehicleClass.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eVehicleHandlingFlags.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eVehicleHandlingModelFlags.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eVehicleType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eWeaponFire.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eWeaponFlags.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eWeaponModel.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eWeaponType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\enums\eWinchType.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\Fx_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxBox_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxEmitterBP_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxFrustumInfo_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxInfoManager_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxManager_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxMemoryPool_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxPlane_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxPrimBP_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxPrtMult_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxSphere_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxSystem_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\FxSystemBP_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\IplDef.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\JPegCompress.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\List_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\ListItem_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CAnimBlendAssociation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CAnimBlendClumpData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CAnimBlendStaticAssociation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCamera.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCarEnterExit.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCarGenerator.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCarPathLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCheat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CClock.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCover.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CCoverPoint.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CDate.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CEntryExit.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CEntryExitManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CFileLoader.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CFormation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGame.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGangInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGangs.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGangWars.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGangWarsSaveStructure.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGenericGameStorage.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CGridRef.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CMatrixLink.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.COnscreenCounterEntry.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.COnscreenTimer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.COnscreenTimerEntry.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPathNode.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedGroup.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedGroupIntelligence.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedGroupMembership.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedGroupPlacer.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedGroups.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedPlacement.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPedTaskPair.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CPointList.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CRoadBlocks.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CRunningScript.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CScriptResourceManager.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CScriptsForBrains.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CSpecialPlateHandler.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CStreamedScripts.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CStreaming.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CStreamingInfo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CStuckCarCheck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CText.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CTheCarGenerators.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CTheScripts.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\meta\meta.CUpsideDownCarCheck.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\NodeName.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\PipelinePlugin.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\RpHAnimBlendInterpFrame.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpadc.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpanisot.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpcollis.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpcriter.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpdbgerr.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpdmorph.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rperror.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rphanim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rplodatm.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rplogo.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpltmap.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpmatfx.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpmipkl.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpmorph.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpnormmap.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rppatch.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpprtstd.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpptank.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rppvs.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rprandom.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpskin.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpspline.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpusrdat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpuvanim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rpworld.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rt2d.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rt2danim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtanim.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtbary.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtbezpat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtbmp.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtcharse.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtcmpkey.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtdict.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtfsyst.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtgcond.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtgncpip.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtimport.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtintsec.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtltmap.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtltmapcnv.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtmipk.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtnormmap.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtpick.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtpitexd.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtpng.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtquat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtras.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtray.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtskinsp.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtslerp.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtsplpvs.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rttiff.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rttilerd.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rttoc.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtvcat.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtwing.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rtworld.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rwcore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\rwplcore.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\rw\skeleton.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\RwObjectNameIdAssocation.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\SArray.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\SurfaceInfos_c.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tBikeHandlingData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tBinaryIplFile.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tBoatHandlingData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tFlyingHandlingData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tHandlingData.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tPickupMessage.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\tTransmissionGear.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\game_sa\TxdDef.h" />
+    <ClInclude Include="deps\plugin-sdk\plugin_sa\plugin_sa.h" />
+    <ClInclude Include="deps\plugin-sdk\safetyhook\safetyhook.hpp" />
+    <ClInclude Include="deps\plugin-sdk\safetyhook\Zydis.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\ArgPicker.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Audio.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Base.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\bass\bass.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Color.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\common_sdk.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\comp\plugins\LimitAdjusterSupport.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\comp\PluginsCompatibility.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\comp\PluginSupport.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\DynAddress.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Error.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\EventList.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Events.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Extender.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extender\ObjectExtender.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extender\PedExtender.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extender\VehicleExtender.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\Config.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\DynamicResource.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\FontPrint.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\KeyCheck.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\Paths.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\PoolIterator.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\Screen.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\ScriptCommands.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\scripting\ScriptCommandNames.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\extensions\Shader.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CompressedVector.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CompressedVector2D.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CRGBA.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CVector.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CVector2D.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CVector2DImplementation.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\game\CVectorImplementation.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\GameVersion.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\GameVersionMessage.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Image.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Maths.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Other.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Patch.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Pattern.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\plugin.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\PluginBase.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\RefList.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\RefListUtils.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\RenderWare.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\rpplugin.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\rwd3d9\rwd3d9.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\SpriteLoader.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\stdafx.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\StringUtils.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\TextLoader.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Timer.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\Types.h" />
+    <ClInclude Include="deps\plugin-sdk\shared\VersionsMacro.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

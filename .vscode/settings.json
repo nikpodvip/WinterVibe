@@ -1,0 +1,11 @@
+{
+  "files.encoding": "utf8",
+  "C_Cpp.default.intelliSenseMode": "windows-msvc-x86",
+  "C_Cpp.default.cppStandard": "c++latest",
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true,
+    "**/deps": true
+  }
+}

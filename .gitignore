@@ -1,0 +1,21 @@
+# Visual Studio / MSBuild artifacts
+.vs/
+winter_vibe/bin/
+winter_vibe/obj/
+*.user
+*.suo
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.ipch
+*.pdb
+*.ilk
+*.iobj
+*.ipdb
+*.tlog
+*.log
+*.recipe
+
+# Plugin output & local config
+*.asi
+winter_vibe.ini

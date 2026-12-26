@@ -1,0 +1,94 @@
+{
+  "version": 4,
+  "configurations": [
+    {
+      "name": "Win32 Release (MSVC 2022)",
+      "includePath": [
+        "${workspaceFolder}/winter_vibe/src",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa/enums",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa/rw",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/safetyhook",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared/game",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared/dxsdk",
+        "${workspaceFolder}/winter_vibe/deps/SAMP-API/include",
+        "${workspaceFolder}/winter_vibe/deps/minhook/include",
+        "${workspaceFolder}/winter_vibe/deps/imgui",
+        "${workspaceFolder}/winter_vibe/deps/imgui/backends"
+      ],
+      "defines": [
+        "NDEBUG",
+        "WIN32",
+        "_WINDOWS",
+        "_USRDLL",
+        "_CRT_NON_CONFORMING_SWPRINTFS",
+        "_CRT_SECURE_NO_WARNINGS",
+        "_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING",
+        "_DX9_SDK_INSTALLED",
+        "GTASA",
+        "GTAGAME_NAME=\"San Andreas\"",
+        "GTAGAME_ABBR=\"SA\"",
+        "GTAGAME_ABBRLOW=\"sa\"",
+        "GTAGAME_PROTAGONISTNAME=\"CJ\"",
+        "GTAGAME_CITYNAME=\"San Andreas\"",
+        "PLUGIN_SGV_10US",
+        "RW",
+        "NOMINMAX"
+      ],
+      "windowsSdkVersion": "10.0",
+      "cStandard": "c17",
+      "cppStandard": "c++latest",
+      "compilerArgs": [
+        "/utf-8"
+      ],
+      "intelliSenseMode": "windows-msvc-x86"
+    },
+    {
+      "name": "Win32 Debug (MSVC 2022)",
+      "includePath": [
+        "${workspaceFolder}/winter_vibe/src",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa/enums",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/plugin_sa/game_sa/rw",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/safetyhook",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared/game",
+        "${workspaceFolder}/winter_vibe/deps/plugin-sdk/shared/dxsdk",
+        "${workspaceFolder}/winter_vibe/deps/SAMP-API/include",
+        "${workspaceFolder}/winter_vibe/deps/minhook/include",
+        "${workspaceFolder}/winter_vibe/deps/imgui",
+        "${workspaceFolder}/winter_vibe/deps/imgui/backends"
+      ],
+      "defines": [
+        "_DEBUG",
+        "DEBUG",
+        "WIN32",
+        "_WINDOWS",
+        "_USRDLL",
+        "_CRT_NON_CONFORMING_SWPRINTFS",
+        "_CRT_SECURE_NO_WARNINGS",
+        "_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING",
+        "_DX9_SDK_INSTALLED",
+        "GTASA",
+        "GTAGAME_NAME=\"San Andreas\"",
+        "GTAGAME_ABBR=\"SA\"",
+        "GTAGAME_ABBRLOW=\"sa\"",
+        "GTAGAME_PROTAGONISTNAME=\"CJ\"",
+        "GTAGAME_CITYNAME=\"San Andreas\"",
+        "PLUGIN_SGV_10US",
+        "RW",
+        "NOMINMAX"
+      ],
+      "windowsSdkVersion": "10.0",
+      "cStandard": "c17",
+      "cppStandard": "c++latest",
+      "compilerArgs": [
+        "/utf-8"
+      ],
+      "intelliSenseMode": "windows-msvc-x86"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "label": "Build Release (x86)",
+      "type": "shell",
+      "command": "$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msbuild = $null; if (Test-Path $vswhere) { $msbuild = & $vswhere -version '[17.0,18.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; if (-not $msbuild) { $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1 } }; if (-not $msbuild) { $cmd = Get-Command MSBuild.exe -ErrorAction SilentlyContinue; if ($cmd) { $msbuild = $cmd.Source } }; if (-not $msbuild) { Write-Error 'MSBuild.exe (VS 2022) not found'; exit 1 }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /p:Configuration=Release /p:Platform=x86 /m /v:minimal",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "detail": "Compile Winter Vibe Release|Win32 (.asi) using VS 2022 MSBuild"
+    },
+    {
+      "label": "Build Debug (x86)",
+      "type": "shell",
+      "command": "$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msbuild = $null; if (Test-Path $vswhere) { $msbuild = & $vswhere -version '[17.0,18.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; if (-not $msbuild) { $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1 } }; if (-not $msbuild) { $cmd = Get-Command MSBuild.exe -ErrorAction SilentlyContinue; if ($cmd) { $msbuild = $cmd.Source } }; if (-not $msbuild) { Write-Error 'MSBuild.exe (VS 2022) not found'; exit 1 }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /p:Configuration=Debug /p:Platform=x86 /m /v:minimal",
+      "group": "build",
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "detail": "Compile Winter Vibe Debug|Win32 (.asi) using VS 2022 MSBuild"
+    },
+    {
+      "label": "Rebuild Release (x86)",
+      "type": "shell",
+      "command": "$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msbuild = $null; if (Test-Path $vswhere) { $msbuild = & $vswhere -version '[17.0,18.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; if (-not $msbuild) { $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1 } }; if (-not $msbuild) { $cmd = Get-Command MSBuild.exe -ErrorAction SilentlyContinue; if ($cmd) { $msbuild = $cmd.Source } }; if (-not $msbuild) { Write-Error 'MSBuild.exe (VS 2022) not found'; exit 1 }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /t:Rebuild /p:Configuration=Release /p:Platform=x86 /m /v:minimal",
+      "group": "build",
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "detail": "Full rebuild of Release|Win32 (.asi) using VS 2022 MSBuild"
+    },
+    {
+      "label": "Rebuild Debug (x86)",
+      "type": "shell",
+      "command": "$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msbuild = $null; if (Test-Path $vswhere) { $msbuild = & $vswhere -version '[17.0,18.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; if (-not $msbuild) { $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1 } }; if (-not $msbuild) { $cmd = Get-Command MSBuild.exe -ErrorAction SilentlyContinue; if ($cmd) { $msbuild = $cmd.Source } }; if (-not $msbuild) { Write-Error 'MSBuild.exe (VS 2022) not found'; exit 1 }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /t:Rebuild /p:Configuration=Debug /p:Platform=x86 /m /v:minimal",
+      "group": "build",
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "detail": "Full rebuild of Debug|Win32 (.asi) using VS 2022 MSBuild"
+    },
+    {
+      "label": "Clean (Debug + Release)",
+      "type": "shell",
+      "command": "$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\\Installer\\vswhere.exe'; $msbuild = $null; if (Test-Path $vswhere) { $msbuild = & $vswhere -version '[17.0,18.0)' -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; if (-not $msbuild) { $msbuild = & $vswhere -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1 } }; if (-not $msbuild) { $cmd = Get-Command MSBuild.exe -ErrorAction SilentlyContinue; if ($cmd) { $msbuild = $cmd.Source } }; if (-not $msbuild) { Write-Error 'MSBuild.exe (VS 2022) not found'; exit 1 }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /t:Clean /p:Configuration=Debug /p:Platform=x86 /m /v:minimal; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; & $msbuild '${workspaceFolder}\\winter_vibe.sln' /t:Clean /p:Configuration=Release /p:Platform=x86 /m /v:minimal",
+      "group": "build",
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "detail": "Clean Debug and Release build outputs"
+    }
+  ]
+}
